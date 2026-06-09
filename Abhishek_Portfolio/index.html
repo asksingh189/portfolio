@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Abhishek Singh | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0a0a1a;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+            color: #eef5ff;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Particles background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #0a0f2a, #03050b);
+        }
+
+        /* Neon Glow Effect for sections */
+        .glow-effect {
+            transition: all 0.4s ease;
+            border-radius: 1.5rem;
+            background: rgba(15, 20, 40, 0.5);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .border-hover {
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .border-hover:hover {
+            border-color: #0ff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), 0 8px 25px rgba(0, 0, 0, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .section {
+            margin: 3rem 1.5rem;
+            padding: 2rem 2rem;
+            background: rgba(10, 15, 30, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+        }
+
+        h2 {
+            font-size: 2.3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #aaffff, #6a5acd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        /* navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #0ff3;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, cyan, violet);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ccf;
+            font-weight: 500;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #0ff;
+            text-shadow: 0 0 5px #0ff;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background: #0ff;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+
+        /* Hero */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.65)),
+                url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBvcnRmb2xpbyUyMGJhY2tncm91bmR8ZW58MHx8MHx8fDA%3D');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+        }
+
+        .highlight {
+            color: #0ff;
+            text-shadow: 0 0 12px cyan;
+        }
+
+        .btn-glow,
+        .btn-glow-outline {
+            display: inline-block;
+            padding: 12px 28px;
+            margin: 1rem 0.8rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-glow {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 10px cyan;
+        }
+
+        .btn-glow-outline {
+            border: 2px solid #0ff;
+            background: transparent;
+            color: #0ff;
+        }
+
+        .btn-glow:hover,
+        .btn-glow-outline:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px cyan;
+        }
+
+        /* About / Career Summary */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-photo img {
+            width: 220px;
+            border-radius: 30px;
+            box-shadow: 0 0 25px cyan;
+            border: 2px solid cyan;
+            transition: 0.3s;
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 250px;
+            text-align: justify;
+        }
+
+        /* Education Cards */
+        .education-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .edu-card {
+            background: rgba(0, 20, 40, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            width: 280px;
+            border-left: 4px solid cyan;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-8px);
+            border-color: #0ff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .edu-card h3 {
+            font-size: 1.5rem;
+            color: cyan;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-card .year {
+            font-size: 0.9rem;
+            color: #aaf;
+            margin-bottom: 0.8rem;
+        }
+
+        .edu-card p {
+            font-size: 0.95rem;
+            color: #ddd;
+        }
+
+        /* Skills tags */
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1rem 0 2rem;
+        }
+
+        .skill-chip {
+            background: linear-gradient(145deg, #0e1a2a, #07111f);
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid cyan;
+            font-weight: 500;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .skill-chip:hover {
+            transform: translateY(-3px);
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        /* Projects Grid */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(10, 15, 30, 0.7);
+            border-radius: 1.2rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: cyan;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .project-info {
+            padding: 1.2rem;
+        }
+
+        .project-links a {
+            margin-right: 1rem;
+            color: cyan;
+            text-decoration: none;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .cert-badge {
+            background: #0a1022;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid cyan;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .cert-badge:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 10px cyan;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-container form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input,
+        textarea {
+            background: #0a1022;
+            border: 1px solid #0ff5;
+            padding: 12px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        button[type="submit"] {
+            background: cyan;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .contact-info {
+            flex: 0.8;
+        }
+
+        .social-icons a {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+            color: cyan;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            text-shadow: 0 0 8px cyan;
+        }
+
+        /* Footer */
+        .footer {
+            background: #030617e0;
+            padding: 1.8rem;
+            text-align: center;
+            border-top: 1px solid cyan;
+            margin-top: 2rem;
+        }
+
+        .footer-nav a {
+            color: #0ff;
+            text-decoration: none;
+            margin: 0 0.4rem;
+        }
+
+        .footer-socials a {
+            color: cyan;
+            font-size: 1.4rem;
+            margin: 0 0.6rem;
+        }
+
+        /* Improved Back to Top Button */
+        #scrollToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            background: #0ff;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: none;
+            opacity: 0.9;
+        }
+
+        #scrollToTop:hover {
+            transform: scale(1.1);
+            background: #fff;
+            color: #0ff;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        /* Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 85%;
+        }
+
+        .lightbox-content img,
+        .lightbox-content video {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 0 30px cyan;
+        }
+
+        .close-light {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background: #0a0f1ec0;
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                width: 60%;
+                align-items: center;
+                padding: 2rem;
+                transform: translateX(100%);
+                transition: 0.4s;
+                border-radius: 20px;
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0);
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .section {
+                margin: 1.2rem;
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    <header>
+        <nav>
+            <a href="#hero" style="text-decoration: none;">
+                <div class="logo">Abhishek Singh</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- Hero Section (no greeting form, no hire me) -->
+        <section id="hero" class="hero-section section glow-effect border-hover">
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="highlight">Abhishek Singh</span></h1>
+                <h2><span class="typed-text"></span></h2>
+                <p>Electronics & Communication Engineering Student | Tech Enthusiast | Aspiring Innovator</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-glow">Contact Me</a>
+                    <a href="#" class="btn-glow-outline" id="resumeBtn">Download Resume</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Career Summary Section -->
+        <section id="about" class="about-section section glow-effect border-hover">
+            <h2>Career Summary</h2>
+            <div class="about-container">
+                <div class="about-photo" data-tilt>
+                    <img src="abhishek in.jpeg"
+                        alt="Abhishek Singh Profile">
+                </div>
+                <div class="about-content">
+                    <p>Motivated and enthusiastic second-year Electronics and Communication Engineering (ECE) student
+                        with a strong passion for technology and innovation. Possesses a solid foundation in basic
+                        programming, problem-solving, and computer applications. Eager to apply academic knowledge in
+                        practical environments and gain industry experience through internships and projects.</p>
+                    <p>Quick learner with excellent communication and teamwork abilities. Interested in electronics,
+                        software development, and emerging technologies such as Artificial Intelligence. Demonstrates
+                        strong analytical thinking and attention to detail. Capable of adapting to new challenges and
+                        working effectively in collaborative environments. Committed to continuous learning and
+                        professional growth. Actively seeks opportunities to enhance technical and leadership skills.
+                        Aiming to contribute positively to organizational goals while building a successful engineering
+                        career.</p>
+                    <div style="margin-top: 1rem;">
+                        <p><strong><i class="fas fa-phone-alt"></i> +91 9219006672</strong> &nbsp;|&nbsp;
+                            <strong><i class="fas fa-envelope"></i> asksingh189@gmail.com</strong>
+                        </p>
+                        <p><strong><i class="fas fa-map-marker-alt"></i> Gorakhpur, Uttar Pradesh, India</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section glow-effect border-hover">
+            <h2>📖 Education</h2>
+            <div class="education-grid">
+                <div class="edu-card">
+                    <h3>B.Tech in Electronics & Communication</h3>
+                    <div class="year">2025 – 2029</div>
+                    <p>KIPM College of Engineering and Technology, Gorakhpur</p>
+                    <p>Pursuing with focus on Electronics, Circuit Design, and Programming fundamentals.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>Senior Secondary (Class XII)</h3>
+                    <div class="year">2025</div>
+                    <p>UP Board | Govt. Inter College Sonaura Buzurg, Campierganj, Gorakhpur</p>
+                    <p>Science stream with Mathematics & Computer Applications</p>
+                </div>
+                <div class="edu-card">
+                    <h3>Secondary (Class X)</h3>
+                    <div class="year">2023</div>
+                    <p>UP Board | Parvati Inter College Sonaura, Mehdawal, Sant Kabir Nagar</p>
+                    <p>Foundation in core subjects</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills section glow-effect border-hover">
+            <h2>Technical Skills</h2>
+            <div class="skill-tags">
+                <span class="skill-chip">C Programming (Basic)</span>
+                <span class="skill-chip">Python (Basic)</span>
+                <span class="skill-chip">HTML & CSS (Basic)</span>
+                <span class="skill-chip">Microsoft Office Suite</span>
+                <span class="skill-chip">Problem Solving</span>
+                <span class="skill-chip">Basic Electronics</span>
+                <span class="skill-chip">Circuit Analysis Fundamentals</span>
+            </div>
+            <h3>Languages</h3>
+            <div class="skill-tags">
+                <span class="skill-chip">Hindi (Native)</span>
+                <span class="skill-chip">English (Basic Proficiency)</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section section glow-effect border-hover">
+            <h2>⚡ Projects</h2>
+            <div class="projects-container">
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/0a1128/cyan?text=Mini+Calculator+C"
+                        onclick="openLightboxMedia(this.src, 'image')">
+                    <div class="project-info">
+                        <h3>📟 Mini Calculator using C</h3>
+                        <p>Developed a basic calculator application using C programming. Implemented arithmetic
+                            operations (+, -, *, /) and a user-friendly menu-driven interface.</p>
+                        <div class="project-links">
+                            <a href="#">GitHub</a>
+                            <a href="#">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/0a1128/cyan?text=Personal+Portfolio+Website"
+                        onclick="openLightboxMedia(this.src, 'image')">
+                    <div class="project-info">
+                        <h3>🌐 Personal Portfolio Website</h3>
+                        <p>Created a responsive portfolio website using HTML and CSS. Showcases educational background,
+                            technical skills, projects, and contact information with modern UI.</p>
+                        <div class="project-links">
+                            <a href="#">GitHub</a>
+                            <a href="#">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section (added from resume) -->
+        <section id="certifications" class="section glow-effect border-hover">
+            <h2>📜 Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-badge">📘 Introduction to Generative AI Studio – Simplilearn (2026)</div>
+                <div class="cert-badge">☁️ Innovating with Google Cloud AI – Simplilearn (2026)</div>
+                <div class="cert-badge">🤖 Introduction to Artificial Intelligence – Simplilearn (2026)</div>
+            </div>
+        </section>
+
+        <!-- Contact Section (no map) -->
+        <section id="contact" class="contact-section section glow-effect border-hover">
+            <h2>Contact Me</h2>
+            <div class="contact-container">
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <textarea rows="4" placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message ✨</button>
+                </form>
+                <div class="contact-info">
+                    <p><strong>Email:</strong> asksingh189@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 9219006672</p>
+                    <p><strong>Location:</strong> Gorakhpur, Uttar Pradesh, India</p>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/ask189/" target="_blank"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/ask189" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="mailto:asksingh189@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Abhishek Singh | All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/ask189/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/ask189" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:asksingh189@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+        </div>
+        <div class="footer-nav">
+            <a href="#hero">Home</a> | <a href="#about">About</a> | <a href="#education">Education</a> |
+            <a href="#skills">Skills</a> | <a href="#projects">Projects</a> | <a
+                href="#certifications">Certifications</a> | <a href="#contact">Contact</a>
+        </div>
+        <p>Made with ❤️ by Abhishek Singh | ECE Student</p>
+    </footer>
+
+    <!-- Improved Back to Top Button -->
+    <button id="scrollToTop" title="Go to top">⬆</button>
+
+    <!-- Lightbox Overlay -->
+    <div id="globalLightbox" class="lightbox-overlay" onclick="closeLightboxGlobal()">
+        <span class="close-light">&times;</span>
+        <div class="lightbox-content" id="lightboxMediaContainer"></div>
+    </div>
+
+    <script>
+        // Lightbox function for project images
+        function openLightboxMedia(src, type) {
+            let container = document.getElementById('lightboxMediaContainer');
+            container.innerHTML = '';
+            if (type === 'image') {
+                let img = document.createElement('img');
+                img.src = src;
+                container.appendChild(img);
+            } else if (type === 'video') {
+                let vid = document.createElement('video');
+                vid.src = src;
+                vid.controls = true;
+                vid.autoplay = true;
+                container.appendChild(vid);
+            } else {
+                let img = document.createElement('img');
+                img.src = src;
+                container.appendChild(img);
+            }
+            document.getElementById('globalLightbox').style.display = 'flex';
+        }
+        function closeLightboxGlobal() {
+            document.getElementById('globalLightbox').style.display = 'none';
+        }
+
+        // Typed.js animation
+        var typed = new Typed(".typed-text", {
+            strings: ["Electronics Engineer", "Tech Enthusiast", "Future Innovator", "C & Python Learner"],
+            typeSpeed: 70,
+            backSpeed: 45,
+            loop: true
+        });
+
+        // Vanilla Tilt for profile image
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+            max: 12,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.3
+        });
+
+        // Particles.js background
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 70 },
+                color: { value: "#0ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5 },
+                size: { value: 3 },
+                move: { enable: true, speed: 1.5 }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: true, mode: "repulse" }
+                }
+            }
+        });
+
+        // Set current year in footer
+        document.getElementById("year").innerText = new Date().getFullYear();
+
+        // Improved Back to Top Button logic
+        const scrollBtn = document.getElementById("scrollToTop");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 400) {
+                scrollBtn.style.display = "block";
+            } else {
+                scrollBtn.style.display = "none";
+            }
+        });
+        scrollBtn.onclick = () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Mobile burger menu toggle
+        const burger = document.querySelector('.burger');
+        const navLinks = document.querySelector('.nav-links');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('nav-active');
+            });
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            alert("✨ Thank you! Your message has been sent. I will reach out soon.");
+            e.target.reset();
+        });
+
+
+        document.getElementById("resumeBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+
+            window.open(
+                "https://drive.google.com/file/d/1FB-H7A-jKHKomBSVVEAhpiNoE_K821-o/view?usp=drivesdk",
+                "_blank"
+            );
+        });
+    </script>
+</body>
+
+</html>
